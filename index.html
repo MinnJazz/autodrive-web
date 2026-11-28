@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoDrive - Concesionaria de Automóviles</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO Y MENÚ DE NAVEGACIÓN -->
+    <header>
+        <div class="logo">Auto<span>Drive</span></div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#caracteristicas">Precios y Tabla</a></li>
+                <li><a href="#contacto">Cotizar</a></li>
+                <li><a href="#historial">Historial</a></li>
+                <li><button id="btnModo" class="btn-modo">Modo oscuro</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- INICIO Y CAMBIO DE IMAGEN -->
+    <section id="inicio" class="hero">
+        <div class="hero-texto">
+            <h1>Encuentra el auto ideal para ti o para tu familia</h1>
+            <p>Calidad, garantía y los mejores planes de financiamiento en un solo lugar.</p>
+            <a href="#catalogo" class="btn">Ver Catálogo Completo</a>
+        </div>
+        <div class="hero-imagen">
+            <img id="imagenDestacada" src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=500&q=80" alt="Auto Destacado">
+            <br>
+            <button id="btnCambiarImg" class="btn-secundario">Cambiar Auto Destacado</button>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO DE VEHÍCULOS -->
+    <section id="catalogo" class="contenedor">
+        <div class="cabecera-seccion">
+            <h2>Catálogo de Vehículos Disponibles</h2>
+            <button id="btnOcultar" class="btn-secundario">Ocultar Detalles</button>
+        </div>
+
+        <!-- Barra de búsqueda, filtro por categoría y favoritos -->
+        <div class="barra-filtros">
+            <input type="text" id="inputBuscador" placeholder="🔍 Buscar modelo (ej. BMW, Mustang, Civic)...">
+            <select id="selectCategoria">
+                <option value="Todos">Todas las categorías</option>
+                <option value="Sedán">Sedán</option>
+                <option value="SUV">SUV</option>
+                <option value="Deportivo">Deportivo</option>
+                <option value="Eléctrico">Eléctrico</option>
+                <option value="Todoterreno">Pickup / 4x4</option>
+            </select>
+            <button type="button" id="btnSoloFavoritos" class="btn-favorito-filtro">
+                ⭐ Favoritos (<span id="contadorFav">0</span>)
+            </button>
+        </div>
+
+        <div class="grid-catalogo" id="gridCatalogo">
+            <!-- Auto 1 -->
+            <article class="tarjeta-auto" data-id="1" data-nombre="BMW Serie 3 2025" data-categoria="Sedán" data-precio="890000">
+                <button type="button" class="btn-fav" title="Agregar a favoritos">☆</button>
+                <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=500&q=80" alt="BMW Serie 3">
+                <div class="info-auto">
+                    <span class="badge-categoria">Sedán</span>
+                    <h3>BMW Serie 3 2025</h3>
+                    <p class="precio">$890,000 MXN</p>
+                    <ul class="detalles-lista">
+                        <li>Motor 2.0L TwinPower Turbo</li>
+                        <li>255 HP / Automática 8 vel.</li>
+                        <li>Rendimiento: 16.5 km/l</li>
+                    </ul>
+                    <button type="button" class="btn btn-cotizar-card" data-modelo="BMW Serie 3 2025">Cotizar este auto</button>
+                </div>
+            </article>
+
+            <!-- Auto 2 -->
+            <article class="tarjeta-auto" data-id="2" data-nombre="Toyota RAV4 Hybrid" data-categoria="SUV" data-precio="685000">
+                <button type="button" class="btn-fav" title="Agregar a favoritos">☆</button>
+                <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=500&q=80" alt="Toyota RAV4">
+                <div class="info-auto">
+                    <span class="badge-categoria">SUV</span>
+                    <h3>Toyota RAV4 Hybrid</h3>
+                    <p class="precio">$685,000 MXN</p>
+                    <ul class="detalles-lista">
+                        <li>Motor 2.5L Híbrido</li>
+                        <li>219 HP / Tracción AWD</li>
+                        <li>Rendimiento: 21.0 km/l</li>
+                    </ul>
+                    <button type="button" class="btn btn-cotizar-card" data-modelo="Toyota RAV4 Hybrid">Cotizar este auto</button>
+                </div>
+            </article>
+
+            <!-- Auto 3 -->
+            <article class="tarjeta-auto" data-id="3" data-nombre="Ford Mustang GT" data-categoria="Deportivo" data-precio="1150000">
+                <button type="button" class="btn-fav" title="Agregar a favoritos">☆</button>
+                <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=500&q=80" alt="Ford Mustang GT">
+                <div class="info-auto">
+                    <span class="badge-categoria">Deportivo</span>
+                    <h3>Ford Mustang GT</h3>
+                    <p class="precio">$1,150,000 MXN</p>
+                    <ul class="detalles-lista">
+                        <li>Motor 5.0L V8 Coyote</li>
+                        <li>480 HP / Automática 10 vel.</li>
+                        <li>Rendimiento: 9.8 km/l</li>
+                    </ul>
+                    <button type="button" class="btn btn-cotizar-card" data-modelo="Ford Mustang GT">Cotizar este auto</button>
+                </div>
+            </article>
+
+            <!-- Auto 4 -->
+            <article class="tarjeta-auto" data-id="4" data-nombre="Audi A4 Select" data-categoria="Sedán" data-precio="840000">
+                <button type="button" class="btn-fav" title="Agregar a favoritos">☆</button>
+                <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=500&q=80" alt="Audi A4">
+                <div class="info-auto">
+                    <span class="badge-categoria">Sedán</span>
+                    <h3>Audi A4 Select</h3>
+                    <p class="precio">$840,000 MXN</p>
+                    <ul class="detalles-lista">
+                        <li>Motor 2.0L TFSI</li>
+                        <li>190 HP / S tronic 7 vel.</li>
+                        <li>Rendimiento: 17.2 km/l</li>
+                    </ul>
+                    <button type="button" class="btn btn-cotizar-card" data-modelo="Audi A4 Select">Cotizar este auto</button>
+                </div>
+            </article>
+
+            <!-- Auto 5 -->
+            <article class="tarjeta-auto" data-id="5" data-nombre="Honda Civic Touring" data-categoria="Sedán" data-precio="565000">
+                <button type="button" class="btn-fav" title="Agregar a favoritos">☆</button>
+                <img src="https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=500&q=80" alt="Honda Civic">
+                <div class="info-auto">
+                    <span class="badge-categoria">Sedán</span>
+                    <h3>Honda Civic Touring</h3>
+                    <p class="precio">$565,000 MXN</p>
+                    <ul class="detalles-lista">
+                        <li>Motor 1.5L Turbo</li>
+                        <li>176 HP / Transmisión CVT</li>
+                        <li>Rendimiento: 18.5 km/l</li>
+                    </ul>
+                    <button type="button" class="btn btn-cotizar-card" data-modelo="Honda Civic Touring">Cotizar este auto</button>
+                </div>
+            </article>
+
+            <!-- Auto 6 -->
+            <article class="tarjeta-auto" data-id="6" data-nombre="Mazda CX-5 Signature" data-categoria="SUV" data-precio="640000">
+                <button type="button" class="btn-fav" title="Agregar a favoritos">☆</button>
+                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=500&q=80" alt="Mazda CX-5">
+                <div class="info-auto">
+                    <span class="badge-categoria">SUV</span>
+                    <h3>Mazda CX-5 Signature</h3>
+                    <p class="precio">$640,000 MXN</p>
+                    <ul class="detalles-lista">
+                        <li>Motor 2.5L Turbo Skyactiv</li>
+                        <li>228 HP / Automática 6 vel.</li>
+                        <li>Rendimiento: 14.2 km/l</li>
+                    </ul>
+                    <button type="button" class="btn btn-cotizar-card" data-modelo="Mazda CX-5 Signature">Cotizar este auto</button>
+                </div>
+            </article>
+
+            <!-- Auto 7 -->
+            <article class="tarjeta-auto" data-id="7" data-nombre="Tesla Model 3 Long Range" data-categoria="Eléctrico" data-precio="980000">
+                <button type="button" class="btn-fav" title="Agregar a favoritos">☆</button>
+                <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=500&q=80" alt="Tesla Model 3">
+                <div class="info-auto">
+                    <span class="badge-categoria">Eléctrico</span>
+                    <h3>Tesla Model 3 Long Range</h3>
+                    <p class="precio">$980,000 MXN</p>
+                    <ul class="detalles-lista">
+                        <li>100% Eléctrico Dual Motor</li>
+                        <li>Autonomía: 580 km por carga</li>
+                        <li>0 a 100 km/h en 4.4 seg.</li>
+                    </ul>
+                    <button type="button" class="btn btn-cotizar-card" data-modelo="Tesla Model 3 LR">Cotizar este auto</button>
+                </div>
+            </article>
+
+            <!-- Auto 8 -->
+            <article class="tarjeta-auto" data-id="8" data-nombre="Ford Ranger Raptor" data-categoria="Todoterreno" data-precio="1280000">
+                <button type="button" class="btn-fav" title="Agregar a favoritos">☆</button>
+                <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=500&q=80" alt="Ford Ranger">
+                <div class="info-auto">
+                    <span class="badge-categoria">Pickup 4x4</span>
+                    <h3>Ford Ranger Raptor</h3>
+                    <p class="precio">$1,280,000 MXN</p>
+                    <ul class="detalles-lista">
+                        <li>Motor 3.0L V6 EcoBoost</li>
+                        <li>392 HP / Tracción 4x4</li>
+                        <li>Suspensión FOX Off-Road</li>
+                    </ul>
+                    <button type="button" class="btn btn-cotizar-card" data-modelo="Ford Ranger Raptor">Cotizar este auto</button>
+                </div>
+            </article>
+
+            <!-- Auto 9 -->
+            <article class="tarjeta-auto" data-id="9" data-nombre="Volkswagen Golf GTI" data-categoria="Deportivo" data-precio="795000">
+                <button type="button" class="btn-fav" title="Agregar a favoritos">☆</button>
+                <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=500&q=80" alt="Volkswagen Golf GTI">
+                <div class="info-auto">
+                    <span class="badge-categoria">Deportivo</span>
+                    <h3>Volkswagen Golf GTI</h3>
+                    <p class="precio">$795,000 MXN</p>
+                    <ul class="detalles-lista">
+                        <li>Motor 2.0L TSI Deportivo</li>
+                        <li>241 HP / DSG 7 velocidades</li>
+                        <li>Rendimiento: 15.8 km/l</li>
+                    </ul>
+                    <button type="button" class="btn btn-cotizar-card" data-modelo="Volkswagen Golf GTI">Cotizar este auto</button>
+                </div>
+            </article>
+
+            <!-- Auto 10 -->
+            <article class="tarjeta-auto" data-id="10" data-nombre="Mercedes-Benz Clase C 200" data-categoria="Sedán" data-precio="950000">
+                <button type="button" class="btn-fav" title="Agregar a favoritos">☆</button>
+                <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=500&q=80" alt="Mercedes-Benz Clase C">
+                <div class="info-auto">
+                    <span class="badge-categoria">Sedán</span>
+                    <h3>Mercedes-Benz Clase C 200</h3>
+                    <p class="precio">$950,000 MXN</p>
+                    <ul class="detalles-lista">
+                        <li>Motor 1.5L Turbo Mild-Hybrid</li>
+                        <li>204 HP / 9G-TRONIC</li>
+                        <li>Interior con pantalla MBUX</li>
+                    </ul>
+                    <button type="button" class="btn btn-cotizar-card" data-modelo="Mercedes-Benz Clase C">Cotizar este auto</button>
+                </div>
+            </article>
+
+            <!-- Auto 11 -->
+            <article class="tarjeta-auto" data-id="11" data-nombre="Chevrolet Camaro SS" data-categoria="Deportivo" data-precio="1190000">
+                <button type="button" class="btn-fav" title="Agregar a favoritos">☆</button>
+                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=500&q=80" alt="Chevrolet Camaro">
+                <div class="info-auto">
+                    <span class="badge-categoria">Deportivo</span>
+                    <h3>Chevrolet Camaro SS</h3>
+                    <p class="precio">$1,190,000 MXN</p>
+                    <ul class="detalles-lista">
+                        <li>Motor 6.2L V8</li>
+                        <li>455 HP / Automática 10 vel.</li>
+                        <li>Frenos Brembo de alto desempeño</li>
+                    </ul>
+                    <button type="button" class="btn btn-cotizar-card" data-modelo="Chevrolet Camaro SS">Cotizar este auto</button>
+                </div>
+            </article>
+
+            <!-- Auto 12 -->
+            <article class="tarjeta-auto" data-id="12" data-nombre="Jeep Wrangler Rubicon" data-categoria="Todoterreno" data-precio="1320000">
+                <button type="button" class="btn-fav" title="Agregar a favoritos">☆</button>
+                <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=500&q=80" alt="Jeep Wrangler">
+                <div class="info-auto">
+                    <span class="badge-categoria">Todoterreno</span>
+                    <h3>Jeep Wrangler Rubicon</h3>
+                    <p class="precio">$1,320,000 MXN</p>
+                    <ul class="detalles-lista">
+                        <li>Motor 3.6L V6 Pentastar</li>
+                        <li>285 HP / 4x4 Rock-Trac</li>
+                        <li>Techo y puertas desmontables</li>
+                    </ul>
+                    <button type="button" class="btn btn-cotizar-card" data-modelo="Jeep Wrangler Rubicon">Cotizar este auto</button>
+                </div>
+            </article>
+
+            <!-- Auto 13 -->
+            <article class="tarjeta-auto" data-id="13" data-nombre="Nissan Sentra SR" data-categoria="Sedán" data-precio="465000">
+                <button type="button" class="btn-fav" title="Agregar a favoritos">☆</button>
+                <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=500&q=80" alt="Nissan Sentra">
+                <div class="info-auto">
+                    <span class="badge-categoria">Sedán</span>
+                    <h3>Nissan Sentra SR</h3>
+                    <p class="precio">$465,000 MXN</p>
+                    <ul class="detalles-lista">
+                        <li>Motor 2.0L 4 Cilindros</li>
+                        <li>145 HP / Transmisión CVT</li>
+                        <li>Rendimiento: 19.2 km/l</li>
+                    </ul>
+                    <button type="button" class="btn btn-cotizar-card" data-modelo="Nissan Sentra SR">Cotizar este auto</button>
+                </div>
+            </article>
+
+            <!-- Auto 14 -->
+            <article class="tarjeta-auto" data-id="14" data-nombre="Toyota GR Supra (A90)" data-categoria="Deportivo" data-precio="1390000">
+                <button type="button" class="btn-fav" title="Agregar a favoritos">☆</button>
+                <img src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=500&q=80" alt="Toyota GR Supra">
+                <div class="info-auto">
+                    <span class="badge-categoria">Deportivo</span>
+                    <h3>Toyota GR Supra (A90)</h3>
+                    <p class="precio">$1,390,000 MXN</p>
+                    <ul class="detalles-lista">
+                        <li>Motor 3.0L 6 Cil. Turbo</li>
+                        <li>382 HP / Tracción Trasera</li>
+                        <li>0 a 100 km/h en 4.1 seg.</li>
+                    </ul>
+                    <button type="button" class="btn btn-cotizar-card" data-modelo="Toyota GR Supra">Cotizar este auto</button>
+                </div>
+            </article>
+        </div>
+        <p id="mensajeSinResultados" style="display: none; text-align: center; margin-top: 2rem; font-weight: bold;">
+            No se encontraron vehículos con ese filtro.
+        </p>
+    </section>
+
+    <!-- TABLA COMPARATIVA DE CARACTERÍSTICAS Y PRECIOS -->
+    <section id="caracteristicas" class="contenedor">
+        <h2>Tabla Comparativa de Especificaciones y Precios</h2>
+        <div class="tabla-responsiva">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Modelo</th>
+                        <th>Categoría</th>
+                        <th>Potencia</th>
+                        <th>Garantía</th>
+                        <th>Precio Lista</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Nissan Sentra SR</td><td>Sedán Compacto</td><td>145 HP</td><td>3 años / 60,000 km</td><td>$465,000 MXN</td></tr>
+                    <tr><td>Honda Civic Touring</td><td>Sedán</td><td>176 HP</td><td>3 años / 60,000 km</td><td>$565,000 MXN</td></tr>
+                    <tr><td>Mazda CX-5 Signature</td><td>SUV</td><td>228 HP</td><td>3 años / 60,000 km</td><td>$640,000 MXN</td></tr>
+                    <tr><td>Toyota RAV4 Hybrid</td><td>SUV Híbrida</td><td>219 HP</td><td>5 años / 100,000 km</td><td>$685,000 MXN</td></tr>
+                    <tr><td>Volkswagen Golf GTI</td><td>Hatchback Deportivo</td><td>241 HP</td><td>3 años / 60,000 km</td><td>$795,000 MXN</td></tr>
+                    <tr><td>Audi A4 Select</td><td>Sedán Premium</td><td>190 HP</td><td>4 años / 80,000 km</td><td>$840,000 MXN</td></tr>
+                    <tr><td>BMW Serie 3 2025</td><td>Sedán Premium</td><td>255 HP</td><td>4 años / 80,000 km</td><td>$890,000 MXN</td></tr>
+                    <tr><td>Mercedes-Benz Clase C</td><td>Sedán Premium</td><td>204 HP</td><td>4 años / 80,000 km</td><td>$950,000 MXN</td></tr>
+                    <tr><td>Tesla Model 3 LR</td><td>Eléctrico</td><td>346 HP</td><td>8 años en batería</td><td>$980,000 MXN</td></tr>
+                    <tr><td>Ford Mustang GT</td><td>Coupé Deportivo</td><td>480 HP</td><td>3 años / 60,000 km</td><td>$1,150,000 MXN</td></tr>
+                    <tr><td>Chevrolet Camaro SS</td><td>Coupé Deportivo</td><td>455 HP</td><td>3 años / 60,000 km</td><td>$1,190,000 MXN</td></tr>
+                    <tr><td>Ford Ranger Raptor</td><td>Pickup 4x4</td><td>392 HP</td><td>3 años / 60,000 km</td><td>$1,280,000 MXN</td></tr>
+                    <tr><td>Jeep Wrangler Rubicon</td><td>Todoterreno 4x4</td><td>285 HP</td><td>3 años / 60,000 km</td><td>$1,320,000 MXN</td></tr>
+                    <tr><td>Toyota GR Supra (A90)</td><td>Coupé Deportivo</td><td>382 HP</td><td>3 años / 60,000 km</td><td>$1,390,000 MXN</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- CONTADOR Y FORMULARIO VALIDADO -->
+    <section id="contacto" class="contenedor">
+        <h2> Solicita tu Cotización </h2>
+        
+        <div class="grid-contacto">
+            <div class="caja-contador">
+                <h3>Vehículos a Cotizar</h3>
+                <p>Selecciona cuántos autos deseas incluir en tu cotización:</p>
+                <div class="controles-contador">
+                    <button type="button" id="btnRestar" class="btn-contador">-</button>
+                    <span id="contador" class="numero-contador">1</span>
+                    <button type="button" id="btnSumar" class="btn-contador">+</button>
+                </div>
+            </div>
+
+            <!-- Formulario Validado -->
+            <form id="formularioCotizacion" class="formulario">
+                <label for="nombre">Nombre Completo (mínimo 3 letras):</label>
+                <input type="text" id="nombre" placeholder="Ej. Jazmin Tapia">
+
+                <label for="correo">Correo Electrónico:</label>
+                <input type="email" id="correo" placeholder="correo@ejemplo.com">
+
+                <label for="auto">Vehículo Principal de Interés:</label>
+                <select id="auto">
+                    <option value="">-- Selecciona un modelo --</option>
+                    <option value="Nissan Sentra SR" data-precio="465000">Nissan Sentra SR ($465,000)</option>
+                    <option value="Honda Civic Touring" data-precio="565000">Honda Civic Touring ($565,000)</option>
+                    <option value="Mazda CX-5 Signature" data-precio="640000">Mazda CX-5 Signature ($640,000)</option>
+                    <option value="Toyota RAV4 Hybrid" data-precio="685000">Toyota RAV4 Hybrid ($685,000)</option>
+                    <option value="Volkswagen Golf GTI" data-precio="795000">Volkswagen Golf GTI ($795,000)</option>
+                    <option value="Audi A4 Select" data-precio="840000">Audi A4 Select ($840,000)</option>
+                    <option value="BMW Serie 3 2025" data-precio="890000">BMW Serie 3 2025 ($890,000)</option>
+                    <option value="Mercedes-Benz Clase C" data-precio="950000">Mercedes-Benz Clase C ($950,000)</option>
+                    <option value="Tesla Model 3 LR" data-precio="980000">Tesla Model 3 Long Range ($980,000)</option>
+                    <option value="Ford Mustang GT" data-precio="1150000">Ford Mustang GT ($1,150,000)</option>
+                    <option value="Chevrolet Camaro SS" data-precio="1190000">Chevrolet Camaro SS ($1,190,000)</option>
+                    <option value="Ford Ranger Raptor" data-precio="1280000">Ford Ranger Raptor ($1,280,000)</option>
+                    <option value="Jeep Wrangler Rubicon" data-precio="1320000">Jeep Wrangler Rubicon ($1,320,000)</option>
+                    <option value="Toyota GR Supra" data-precio="1390000">Toyota GR Supra A90 ($1,390,000)</option>
+                </select>
+
+                <label for="comentarios">Comentarios adicionales:</label>
+                <textarea id="comentarios" rows="3" placeholder="¿Buscas financiamiento o pago de contado?"></textarea>
+
+                <!-- Cálculo automático en tiempo real -->
+                <div class="resumen-precio">
+                    <span>Total Estimado:</span>
+                    <strong id="totalEstimado">$0 MXN</strong>
+                </div>
+
+                <button type="submit" class="btn">Enviar y Guardar Solicitud</button>
+
+                <!-- Mensaje dinámico -->
+                <div id="mensajeFormulario" class="mensaje-resultado"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- HISTORIAL PERSISTENTE Y ESTADÍSTICAS -->
+    <section id="historial" class="contenedor">
+        <div class="cabecera-seccion">
+            <h2>Historial y Estadísticas de Cotizaciones</h2>
+            <div class="acciones-historial">
+                <button type="button" id="btnImprimir" class="btn-secundario" style="margin-top:0;">🖨️ Imprimir Reporte</button>
+                <button type="button" id="btnVaciarHistorial" class="btn-peligro">🗑️ Vaciar Historial</button>
+            </div>
+        </div>
+
+        <div class="grid-estadisticas">
+            <div class="stat-card">
+                <span class="stat-titulo">Solicitudes Registradas</span>
+                <strong id="statSolicitudes" class="stat-valor">0</strong>
+            </div>
+            <div class="stat-card">
+                <span class="stat-titulo">Autos Cotizados</span>
+                <strong id="statUnidades" class="stat-valor">0</strong>
+            </div>
+            <div class="stat-card">
+                <span class="stat-titulo">Monto Total Cotizado</span>
+                <strong id="statMonto" class="stat-valor">$0 MXN</strong>
+            </div>
+        </div>
+
+        <div class="tabla-responsiva">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Correo</th>
+                        <th>Vehículo</th>
+                        <th>Cant.</th>
+                        <th>Total</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpoHistorial"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <div class="footer-contenido">
+            <div class="footer-columna">
+                <h3>Auto<span>Drive</span></h3>
+                <p>Tu concesionaria de confianza con los mejores vehículos y la atención de calidad que mereces.</p>
+            </div>
+
+            <div class="footer-columna">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#catalogo">Catálogo</a></li>
+                    <li><a href="#caracteristicas">Precios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-columna">
+                <h4>Enlaces Externos</h4>
+                <ul>
+                    <li><a href="https://maps.google.com/?q=Lazaro+Cardenas+Michoacan" target="_blank" rel="noopener">Ubicación en Google Maps ↗</a></li>
+                    <li><a href="https://www.repuve.gob.mx/" target="_blank" rel="noopener">Consulta Historial Vehicular ↗</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-columna">
+                <h4>Contacto</h4>
+                <p>📍 Av. Principal #123, Lázaro Cárdenas, Mich.</p>
+                <p>📞 Tel: (67) 6767-6767</p>
+                <p>✉️ Email: jaztabe11@gmail.com</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 AutoDrive - Proyecto Integrador. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
