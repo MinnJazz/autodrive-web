@@ -1,11 +1,9 @@
-// 1. MODO OSCURO / CAMBIO DE COLOR
 const btnModo = document.getElementById("btnModo");
 btnModo.addEventListener("click", function () {
     document.body.classList.toggle("dark-mode");
     btnModo.innerText = document.body.classList.contains("dark-mode") ? "Modo claro" : "Modo oscuro";
 });
 
-// 2. CAMBIO DE IMAGEN DINÁMICO EN PORTADA
 const btnCambiarImg = document.getElementById("btnCambiarImg");
 const imagenDestacada = document.getElementById("imagenDestacada");
 const listaImagenes = [
@@ -21,7 +19,6 @@ btnCambiarImg.addEventListener("click", function () {
     imagenDestacada.src = listaImagenes[indiceImagen];
 });
 
-// 3. MOSTRAR Y OCULTAR DETALLES
 const btnOcultar = document.getElementById("btnOcultar");
 const listasDetalles = document.querySelectorAll(".detalles-lista");
 let detallesVisibles = true;
@@ -34,7 +31,6 @@ btnOcultar.addEventListener("click", function () {
     btnOcultar.innerText = detallesVisibles ? "Ocultar Detalles" : "Mostrar Detalles";
 });
 
-// 4. BUSCADOR, FILTRO Y FAVORITOS (localStorage)
 let favoritos = JSON.parse(localStorage.getItem("autodrive_favoritos")) || [];
 let verSoloFavoritos = false;
 
@@ -98,7 +94,6 @@ btnSoloFavoritos.addEventListener("click", () => {
     actualizarVistaCatalogo();
 });
 
-// 5. CONTADOR Y CÁLCULO DE TOTAL EN VIVO
 let numero = 1;
 const contadorTexto = document.getElementById("contador");
 const btnSumar = document.getElementById("btnSumar");
@@ -141,7 +136,6 @@ document.querySelectorAll(".btn-cotizar-card").forEach(btn => {
     });
 });
 
-// 6. VALIDACIÓN, PERSISTENCIA Y CRUD DE COTIZACIONES
 let historialCotizaciones = JSON.parse(localStorage.getItem("autodrive_cotizaciones")) || [];
 
 const formulario = document.getElementById("formularioCotizacion");
