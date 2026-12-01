@@ -7,7 +7,7 @@ Aplicación web interactiva para la exploración, comparación y cotización de 
 
 ---
 
-## 🛠️ Tecnologías Utilizadas
+## Tecnologías Utilizadas
 * **HTML5:** Estructura semántica de secciones, catálogo, tablas y formularios.
 * **CSS3:** Diseño responsivo (`CSS Grid`, `Flexbox`, `@media queries`), variables personalizadas, modo oscuro/claro y hoja de estilos de impresión (`@media print`).
 * **JavaScript (ES6+):** Manipulación del DOM, validaciones en tiempo real, cálculos dinámicos y persistencia de datos mediante **`localStorage`**.
