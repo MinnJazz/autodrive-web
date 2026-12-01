@@ -2,8 +2,8 @@
 
 Aplicación web interactiva para la exploración, comparación y cotización de vehículos, desarrollada como Proyecto Integrador para las materias de **Aplicación Web** y **Análisis y Desarrollo de Software**.
 
-## 🌐 Enlace de la Aplicación Publicada
-👉 **[Ver AutoDrive en vivo en Vercel](https://autodrive-web-bice.vercel.app)**
+## Enlace de la Aplicación Publicada
+**[Ver AutoDrive en vivo en Vercel](https://autodrive-web-bice.vercel.app)**
 
 ---
 
@@ -16,7 +16,7 @@ Aplicación web interactiva para la exploración, comparación y cotización de 
 
 ---
 
-## ✨ Funcionalidades Implementadas (Segunda Etapa)
+## Funcionalidades Implementadas (Segunda Etapa)
 1. **Buscador y Filtro por Categoría en Tiempo Real:** Filtrado dinámico de los 14 vehículos por nombre/modelo o categoría (*Sedán, SUV, Deportivo, Eléctrico, Todoterreno*).
 2. **Sistema de Favoritos Persistente (`⭐`):** Permite marcar vehículos de interés, visualizar el contador y filtrar únicamente los autos guardados utilizando `localStorage`.
 3. **Cotizador con Cálculo Automático:** Selección directa desde el catálogo o formulario, control de unidades mediante contador y cálculo inmediato del monto total en MXN.
@@ -26,7 +26,7 @@ Aplicación web interactiva para la exploración, comparación y cotización de 
 
 ---
 
-## 📁 Estructura del Proyecto
+## Estructura del Proyecto
 ```text
 autodrive-web/
 ├── index.html        # Estructura principal de la aplicación
