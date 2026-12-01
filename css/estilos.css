@@ -563,7 +563,6 @@ footer {
 
 /* ESTILOS DE IMPRESIÓN (SOLO COTIZACIONES) */
 @media print {
-    /* Oculta todo el resto de la página */
     header,
     .hero,
     #catalogo,
@@ -574,7 +573,6 @@ footer {
         display: none !important;
     }
 
-    /* Fuerza fondo blanco y texto oscuro limpio para hoja/PDF */
     body,
     body.dark-mode {
         background-color: #ffffff !important;
@@ -595,7 +593,6 @@ footer {
         border: 1px solid #cbd5e1 !important;
     }
 
-    /* Oculta la columna "Acción" y los botones rojos de Eliminar */
     #historial th:last-child,
     #historial td:last-child {
         display: none !important;
